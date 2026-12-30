@@ -48,6 +48,7 @@ class AlunoCadastroTest {
 	@Test
 	void postCadastroInsereAlunoNoBanco() throws Exception {
 		mockMvc.perform(post("/alunos")
+						.header("Origin", "http://localhost")
 						.param("matricula", "209900001")
 						.param("nome", NOME_TESTE)
 						.param("cpf", "000.111.222-33")
@@ -65,7 +66,10 @@ class AlunoCadastroTest {
 
 	@Test
 	void postCadastroSemCamposNaoInsereAluno() throws Exception {
+		Integer quantidadeAntes = jdbc.queryForObject("SELECT COUNT(*) FROM Aluno", Integer.class);
+
 		mockMvc.perform(post("/alunos")
+						.header("Origin", "http://localhost")
 						.param("matricula", "")
 						.param("nome", "")
 						.param("cpf", "")
@@ -73,11 +77,37 @@ class AlunoCadastroTest {
 				.andExpect(status().isOk())
 				.andExpect(content().string(containsString("Preencha matricula, nome, CPF e endereço.")));
 
-		Integer quantidade = jdbc.queryForObject(
-				"SELECT COUNT(*) FROM Aluno WHERE nome = ?",
-				Integer.class,
-				NOME_TESTE);
+		Integer quantidadeDepois = jdbc.queryForObject("SELECT COUNT(*) FROM Aluno", Integer.class);
 
-		assertThat(quantidade).isZero();
+		assertThat(quantidadeDepois).isEqualTo(quantidadeAntes);
+	}
+
+	@Test
+	void postCadastroComMatriculaForaDoIntervaloMostraErro() throws Exception {
+		mockMvc.perform(post("/alunos")
+						.header("Origin", "http://localhost")
+						.param("matricula", "2147483648")
+						.param("nome", NOME_TESTE)
+						.param("cpf", "000.111.222-33")
+						.param("endereco", "Rua dos Testes, 10"))
+				.andExpect(status().isOk())
+				.andExpect(content().string(containsString("Dados inválidos.")));
+	}
+
+	@Test
+	void postCadastroComOrigemDiferenteEhRejeitado() throws Exception {
+		mockMvc.perform(post("/alunos")
+						.header("Origin", "https://example.com")
+						.param("matricula", "209900001")
+						.param("nome", NOME_TESTE)
+						.param("cpf", "000.111.222-33")
+						.param("endereco", "Rua dos Testes, 10"))
+				.andExpect(status().isForbidden());
+	}
+
+	@Test
+	void postExclusaoSemOrigemEhRejeitado() throws Exception {
+		mockMvc.perform(post("/alunos/1/excluir"))
+				.andExpect(status().isForbidden());
 	}
 }
