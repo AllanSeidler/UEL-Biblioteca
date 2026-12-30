@@ -1,0 +1,19 @@
+package com.es.biblioteca.dao;
+
+import com.es.biblioteca.model.Aluno;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+@Repository
+public class AlunoDAO {
+
+	@PersistenceContext
+	private EntityManager entityManager;
+
+	@Transactional
+	public void inserir(Aluno aluno) {
+		entityManager.persist(aluno);
+	}
+}

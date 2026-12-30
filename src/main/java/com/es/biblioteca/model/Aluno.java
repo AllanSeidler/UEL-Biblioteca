@@ -1,8 +1,19 @@
 package com.es.biblioteca.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
 import java.util.List;
 
+@Entity
+@Table(name = "Aluno")
 public class Aluno {
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	Integer id;
 	Integer matricula;
 	String nome;
 	String cpf;
@@ -15,6 +26,14 @@ public class Aluno {
 
 	public Aluno(String nome) {
 		this.nome = nome;
+	}
+
+	public Integer getId() {
+		return id;
+	}
+
+	public void setId(Integer id) {
+		this.id = id;
 	}
 
 	public Integer getMatricula() {

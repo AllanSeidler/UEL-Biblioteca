@@ -1,16 +1,62 @@
 package com.es.biblioteca.controller;
 
+import com.es.biblioteca.dao.AlunoDAO;
 import com.es.biblioteca.model.Aluno;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class AlunoController {
 
+	private static final String CADASTRO_VIEW = "alunos/cadastro";
+	private static final String CADASTRO_REDIRECT = "redirect:/alunos/cadastro";
+
+	private final AlunoDAO alunoDAO;
+
+	public AlunoController(AlunoDAO alunoDAO) {
+		this.alunoDAO = alunoDAO;
+	}
+
 	@GetMapping("/alunos/cadastro")
 	public String cadastro(Model model) {
-		model.addAttribute("aluno", new Aluno());
-		return "alunos/cadastro";
+		return mostrarCadastro(model, new Aluno());
+	}
+
+	@PostMapping("/alunos")
+	public String cadastrar(@ModelAttribute Aluno aluno, Model model, RedirectAttributes redirectAttributes) {
+		if (!camposPreenchidos(aluno)) {
+			model.addAttribute("erro", "Preencha matricula, nome, CPF e endereço.");
+			return mostrarCadastro(model, aluno);
+		}
+
+		try {
+			alunoDAO.inserir(aluno);
+		} catch (RuntimeException ex) {
+			model.addAttribute("erro", "Não foi possível cadastrar o aluno.");
+			return mostrarCadastro(model, aluno);
+		}
+
+		redirectAttributes.addFlashAttribute("sucesso", "Aluno cadastrado com sucesso.");
+		return CADASTRO_REDIRECT;
+	}
+
+	private String mostrarCadastro(Model model, Aluno aluno) {
+		model.addAttribute("aluno", aluno);
+		return CADASTRO_VIEW;
+	}
+
+	private boolean camposPreenchidos(Aluno aluno) {
+		return aluno.getMatricula() != null
+				&& preenchido(aluno.getNome())
+				&& preenchido(aluno.getCpf())
+				&& preenchido(aluno.getEndereco());
+	}
+
+	private boolean preenchido(String valor) {
+		return valor != null && !valor.isBlank();
 	}
 }
