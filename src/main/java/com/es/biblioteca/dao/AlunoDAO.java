@@ -25,4 +25,14 @@ public class AlunoDAO {
 				.createQuery("select a from Aluno a order by a.nome", Aluno.class)
 				.getResultList();
 	}
+
+	@Transactional
+	public boolean excluir(Integer id) {
+		Aluno aluno = entityManager.find(Aluno.class, id);
+		if (aluno == null) {
+			return false;
+		}
+		entityManager.remove(aluno);
+		return true;
+	}
 }

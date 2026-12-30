@@ -6,6 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -15,6 +16,7 @@ public class AlunoController {
 	private static final String CADASTRO_VIEW = "alunos/cadastro";
 	private static final String LISTA_VIEW = "alunos/lista";
 	private static final String CADASTRO_REDIRECT = "redirect:/alunos/cadastro";
+	private static final String LISTA_REDIRECT = "redirect:/alunos";
 
 	private final AlunoDAO alunoDAO;
 
@@ -49,6 +51,20 @@ public class AlunoController {
 
 		redirectAttributes.addFlashAttribute("sucesso", "Aluno cadastrado com sucesso.");
 		return CADASTRO_REDIRECT;
+	}
+
+	@PostMapping("/alunos/{id}/excluir")
+	public String excluir(@PathVariable Integer id, RedirectAttributes redirectAttributes) {
+		try {
+			if (alunoDAO.excluir(id)) {
+				redirectAttributes.addFlashAttribute("sucesso", "Aluno excluído com sucesso.");
+			} else {
+				redirectAttributes.addFlashAttribute("erro", "Aluno não encontrado.");
+			}
+		} catch (RuntimeException ex) {
+			redirectAttributes.addFlashAttribute("erro", "Não foi possível excluir o aluno.");
+		}
+		return LISTA_REDIRECT;
 	}
 
 	private String mostrarCadastro(Model model, Aluno aluno) {
