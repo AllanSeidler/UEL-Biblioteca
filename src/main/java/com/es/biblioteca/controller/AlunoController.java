@@ -13,12 +13,19 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class AlunoController {
 
 	private static final String CADASTRO_VIEW = "alunos/cadastro";
+	private static final String LISTA_VIEW = "alunos/lista";
 	private static final String CADASTRO_REDIRECT = "redirect:/alunos/cadastro";
 
 	private final AlunoDAO alunoDAO;
 
 	public AlunoController(AlunoDAO alunoDAO) {
 		this.alunoDAO = alunoDAO;
+	}
+
+	@GetMapping("/alunos")
+	public String listar(Model model) {
+		model.addAttribute("alunos", alunoDAO.listar());
+		return LISTA_VIEW;
 	}
 
 	@GetMapping("/alunos/cadastro")

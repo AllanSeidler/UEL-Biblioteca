@@ -6,6 +6,8 @@ import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Repository
 public class AlunoDAO {
 
@@ -15,5 +17,12 @@ public class AlunoDAO {
 	@Transactional
 	public void inserir(Aluno aluno) {
 		entityManager.persist(aluno);
+	}
+
+	@Transactional(readOnly = true)
+	public List<Aluno> listar() {
+		return entityManager
+				.createQuery("select a from Aluno a order by a.nome", Aluno.class)
+				.getResultList();
 	}
 }
