@@ -1,5 +1,6 @@
 package com.es.biblioteca.controller;
 
+import com.es.biblioteca.model.Area;
 import com.es.biblioteca.model.Autor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,7 +16,12 @@ public class LivroController {
         return "livros/cadastro-autor";
     }
 
-    
+    @GetMapping("/livros/cadastro-area")
+    public String cadastroArea(Model model){
+        model.addAttribute("area", new Area());
+
+        return "livros/cadastro-area";
+    }
 
 
 }
