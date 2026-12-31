@@ -8,7 +8,8 @@ public class Livro {
     // Esse método será substituído/modificado
     public Livro(int codigo) {
         //inst�ncia um titulo e o associa ao livro
-        titulo = new Titulo(codigo);
+        titulo = new Titulo();
+        titulo.setPrazo(codigo);
         exemplarBiblioteca = codigo == 1; // s� para definir qual vai ser o exemplar
 
     }
