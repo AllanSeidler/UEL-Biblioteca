@@ -5,22 +5,37 @@ public class Livro {
     boolean exemplarBiblioteca;
     boolean disponivel;
 
-    // Esse método será substituído/modificado
-    public Livro(int codigo) {
-        //inst�ncia um titulo e o associa ao livro
-        titulo = new Titulo();
-        titulo.setPrazo(codigo);
-        exemplarBiblioteca = codigo == 1; // s� para definir qual vai ser o exemplar
-
-    }
+    public Livro(){}
 
     public int verPrazo() {
         return titulo.getPrazo();
     }
-
-
     public boolean verificaLivro() {
-        return !exemplarBiblioteca;
+        return !exemplarBiblioteca && disponivel;
+    }
+
+    public Titulo getTitulo() {
+        return titulo;
+    }
+
+    public void setTitulo(Titulo titulo) {
+        this.titulo = titulo;
+    }
+
+    public boolean isExemplarBiblioteca() {
+        return exemplarBiblioteca;
+    }
+
+    public void setExemplarBiblioteca(boolean exemplarBiblioteca) {
+        this.exemplarBiblioteca = exemplarBiblioteca;
+    }
+
+    public boolean isDisponivel() {
+        return disponivel;
+    }
+
+    public void setDisponivel(boolean disponivel) {
+        this.disponivel = disponivel;
     }
 }
 
