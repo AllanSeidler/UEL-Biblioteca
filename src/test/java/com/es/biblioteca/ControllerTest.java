@@ -1,6 +1,6 @@
 package com.es.biblioteca;
 
-import com.es.biblioteca.controller.Controller;
+import com.es.biblioteca.controller.HomeController;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -11,24 +11,19 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@WebMvcTest(Controller.class)
+@WebMvcTest(HomeController.class)
 class ControllerTest {
 
 	@Autowired
 	private MockMvc mockMvc;
 
 	@Test
-	void helloWorld() throws Exception {
+	void homeListsAvailableLinks() throws Exception {
 		mockMvc.perform(get("/"))
 				.andExpect(status().isOk())
-				.andExpect(content().string(containsString("Hello, World!")));
-	}
-
-	@Test
-	void helloWorldWithName() throws Exception {
-		mockMvc.perform(get("/").param("name", "Murilo"))
-				.andExpect(status().isOk())
-				.andExpect(content().string(containsString("Hello, Murilo!")));
+				.andExpect(content().string(containsString("Sistema de Biblioteca")))
+				.andExpect(content().string(containsString("/alunos")))
+				.andExpect(content().string(containsString("/alunos/cadastro")));
 	}
 
 }
