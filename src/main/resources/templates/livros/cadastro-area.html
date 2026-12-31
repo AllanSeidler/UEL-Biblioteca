@@ -24,7 +24,7 @@
                 <div class="card-body">
                     <h1 class="h3 mb-3">Cadastro de área dos livros</h1>
 
-                    <form th:action="@{/areaes}" th:object="${area}" method="post">
+                    <form th:action="@{/livros/cadastro-area}" th:object="${area}" method="post">
                         <div class="mb-3">
                             <label class="form-label" for="nome">Nome</label>
                             <input class="form-control" type="text" id="nome" th:field="*{nome}" required>

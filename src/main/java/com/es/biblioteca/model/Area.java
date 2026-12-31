@@ -1,10 +1,27 @@
 package com.es.biblioteca.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name="Area")
 public class Area {
-    private String nome;
-    private String descricao;
+
+    @Id
+    @GeneratedValue(strategy= GenerationType.IDENTITY)
+    Integer id;
+
+    String nome;
+    String descricao;
 
     public Area(){}
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
 
     public String getNome() {
         return nome;
