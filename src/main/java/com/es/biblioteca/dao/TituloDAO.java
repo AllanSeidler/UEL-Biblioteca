@@ -21,7 +21,9 @@ public class TituloDAO {
 
     @Transactional
     public List<Titulo> listar(){
-        return entityManager.createQuery("select t from Titulo t order by t.titulo", Titulo.class).getResultList();
+        return entityManager.createQuery(
+                "select distinct t from Titulo t join fetch t.area left join fetch t.autores order by t.titulo",
+                Titulo.class).getResultList();
     }
 
     @Transactional
