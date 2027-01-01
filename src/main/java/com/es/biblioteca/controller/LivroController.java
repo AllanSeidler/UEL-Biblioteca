@@ -41,6 +41,10 @@ public class LivroController {
 
 
         Titulo titulo = tituloDAO.buscarPorId(tituloId);
+        if (titulo == null) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.BAD_REQUEST, "Título não encontrado.");
+        }
         livro.setTitulo(titulo);
 
         livroDAO.inserir(livro);
