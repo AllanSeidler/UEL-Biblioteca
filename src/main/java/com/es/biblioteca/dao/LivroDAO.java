@@ -18,4 +18,9 @@ public class LivroDAO {
     public void inserir(Livro livro){
         entityManager.persist(livro);
     }
+
+    @Transactional
+    public List<Livro> listar(){
+        return entityManager.createQuery("select l from Livro l order by l.id", Livro.class).getResultList();
+    }
 }

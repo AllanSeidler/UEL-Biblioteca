@@ -48,4 +48,18 @@ public class LivroController {
         return "redirect:/livros/cadastro-livro";
     }
 
+    @GetMapping("/livros/")
+    public String listarLivros(Model model){
+        List<Livro> livros = livroDAO.listar();
+
+        System.out.println("livros " + livros);
+        for(Livro livro : livros){
+            System.out.println(
+                    livro.getTitulo().getTitulo() + " " +
+                            livro.getTitulo().getArea().getNome() + " " +
+                            livro.getTitulo().getAutores());
+        }
+        model.addAttribute("livros", livros);
+        return "livros/lista-livros";
+    }
 }
