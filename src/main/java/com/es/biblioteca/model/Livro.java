@@ -1,25 +1,61 @@
 package com.es.biblioteca.model;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name="Livro")
 public class Livro {
+    @Id
+    @GeneratedValue(strategy= GenerationType.IDENTITY)
+    Integer id;
+
+    @ManyToOne
+    @JoinColumn(name = "titulo_id",  nullable = false)
     Titulo titulo;
+
     boolean exemplarBiblioteca;
     boolean disponivel;
 
-    // Esse método será substituído/modificado
-    public Livro(int codigo) {
-        //inst�ncia um titulo e o associa ao livro
-        titulo = new Titulo(codigo);
-        exemplarBiblioteca = codigo == 1; // s� para definir qual vai ser o exemplar
 
+    public Livro(){}
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
     }
 
     public int verPrazo() {
         return titulo.getPrazo();
     }
-
-
     public boolean verificaLivro() {
-        return !exemplarBiblioteca;
+        return !exemplarBiblioteca && disponivel;
+    }
+
+    public Titulo getTitulo() {
+        return titulo;
+    }
+
+    public void setTitulo(Titulo titulo) {
+        this.titulo = titulo;
+    }
+
+    public boolean isExemplarBiblioteca() {
+        return exemplarBiblioteca;
+    }
+
+    public void setExemplarBiblioteca(boolean exemplarBiblioteca) {
+        this.exemplarBiblioteca = exemplarBiblioteca;
+    }
+
+    public boolean isDisponivel() {
+        return disponivel;
+    }
+
+    public void setDisponivel(boolean disponivel) {
+        this.disponivel = disponivel;
     }
 }
 

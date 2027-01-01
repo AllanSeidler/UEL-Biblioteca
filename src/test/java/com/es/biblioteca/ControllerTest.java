@@ -23,7 +23,12 @@ class ControllerTest {
 				.andExpect(status().isOk())
 				.andExpect(content().string(containsString("Sistema de Biblioteca")))
 				.andExpect(content().string(containsString("/alunos")))
-				.andExpect(content().string(containsString("/alunos/cadastro")));
+				.andExpect(content().string(containsString("/alunos/cadastro")))
+				.andExpect(content().string(containsString("/livros")))
+				.andExpect(content().string(containsString("/livros/cadastro-livro")))
+				.andExpect(content().string(containsString("/livros/cadastro-titulo")))
+				.andExpect(content().string(containsString("/livros/cadastro-autor")))
+				.andExpect(content().string(containsString("/livros/cadastro-area")));
 	}
 
 }
