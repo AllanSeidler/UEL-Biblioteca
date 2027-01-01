@@ -7,6 +7,8 @@ import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 @Repository
 public class TituloDAO {
     @PersistenceContext
@@ -15,5 +17,15 @@ public class TituloDAO {
     @Transactional
     public void inserir(Titulo titulo){
         entityManager.persist(titulo);
+    }
+
+    @Transactional
+    public List<Titulo> listar(){
+        return entityManager.createQuery("select t from Titulo t order by t.titulo", Titulo.class).getResultList();
+    }
+
+    @Transactional
+    public Titulo buscarPorId(Long id){
+        return  entityManager.find(Titulo.class, id);
     }
 }

@@ -26,12 +26,12 @@
 
                     <h1 class="h3 mb-3">Cadastro de livro</h1>
 
-                    <form th:action="@{/livros}" th:object="${livro}" method="post">
+                    <form th:action="@{/livros/cadastro-livro}" th:object="${livro}" method="post">
 
 
                         <div class="mb-3">
-                            <label class="form-label" for="titulo">Título</label>
-                            <select class="form-select" id="titulo" name="titulo" required>
+                            <label class="form-label">Título</label>
+                            <select class="form-select" id="tituloId" name="tituloId" required>
 
                                 <option value="">Selecione um título</option>
                                 <option th:each="titulo : ${titulos}" th:value="${titulo.id}"
@@ -101,7 +101,7 @@
 
 <!-- JavaScript para exibir os detalhes do título -->
 <script>
-    const selectTitulo = document.getElementById("titulo");
+    const selectTitulo = document.getElementById("tituloId");
 
     function atualizarDetalhesTitulo() {
 

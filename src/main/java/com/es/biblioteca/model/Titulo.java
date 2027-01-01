@@ -38,6 +38,14 @@ public class Titulo {
 		this.titulo = titulo;
 	}
 
+	public Integer getId() {
+		return id;
+	}
+
+	public void setId(Integer id) {
+		this.id = id;
+	}
+
 	public int getPrazo() {
 		return prazo;
 	}
