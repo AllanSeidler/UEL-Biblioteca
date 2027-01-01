@@ -45,13 +45,22 @@ public class TituloController {
             List<Long> autoresIds) {
 
         Area area = areaDAO.buscarPorId(areaId);
+        if (area == null) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.BAD_REQUEST, "Área não encontrada.");
+        }
         titulo.setArea(area);
 
         List<Autor> autores = new ArrayList<>();
 
         if (autoresIds != null) {
             for (Long autorId : autoresIds) {
-                autores.add(autorDAO.buscarPorId(autorId));
+                Autor autor = autorDAO.buscarPorId(autorId);
+                if (autor == null) {
+                    throw new org.springframework.web.server.ResponseStatusException(
+                            org.springframework.http.HttpStatus.BAD_REQUEST, "Autor não encontrado.");
+                }
+                autores.add(autor);
             }
         }
 
