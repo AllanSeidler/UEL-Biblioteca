@@ -9,7 +9,6 @@ public class Area {
     @Id
     @GeneratedValue(strategy= GenerationType.IDENTITY)
     Integer id;
-
     String nome;
     String descricao;
 

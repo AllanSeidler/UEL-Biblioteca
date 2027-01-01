@@ -1,14 +1,30 @@
 package com.es.biblioteca.model;
 
+import jakarta.persistence.*;
+
 import java.util.List;
 
+@Entity
+@Table(name="Titulo")
 public class Titulo {
+	@Id
+    @GeneratedValue(strategy= GenerationType.IDENTITY)
+	Integer id;
 	String titulo;
 	int prazo;
 	int edicao;
 	int ano;
 
+	@ManyToOne
+	@JoinColumn(name = "area_id",  nullable = false)
 	Area area;
+
+	@ManyToMany
+	@JoinTable(
+			name="tituloautor",
+			joinColumns = @JoinColumn(name="titulo_id"),
+			inverseJoinColumns = @JoinColumn(name = "autor_id")
+	)
 	List<Autor> autores;
 
 
