@@ -3,7 +3,7 @@ package com.es.biblioteca.model;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name="area")
+@Table(name="Area")
 public class Area {
 
     @Id

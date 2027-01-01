@@ -3,7 +3,7 @@ package com.es.biblioteca.model;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name="livro")
+@Table(name="Livro")
 public class Livro {
     @Id
     @GeneratedValue(strategy= GenerationType.IDENTITY)

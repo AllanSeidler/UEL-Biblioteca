@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
-@Table(name="titulo")
+@Table(name="Titulo")
 public class Titulo {
 	@Id
     @GeneratedValue(strategy= GenerationType.IDENTITY)
@@ -21,7 +21,7 @@ public class Titulo {
 
 	@ManyToMany
 	@JoinTable(
-			name="tituloautor",
+			name="TituloAutor",
 			joinColumns = @JoinColumn(name="titulo_id"),
 			inverseJoinColumns = @JoinColumn(name = "autor_id")
 	)
