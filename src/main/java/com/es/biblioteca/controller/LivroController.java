@@ -48,7 +48,7 @@ public class LivroController {
         return "redirect:/livros/cadastro-livro";
     }
 
-    @GetMapping("/livros/")
+    @GetMapping("/livros")
     public String listarLivros(Model model){
         List<Livro> livros = livroDAO.listar();
 
