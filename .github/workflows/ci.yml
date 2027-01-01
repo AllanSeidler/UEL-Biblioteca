@@ -1,3 +1,5 @@
+O script do teste automatizado é esse:
+
 name: CI
 
 on:
@@ -29,12 +31,28 @@ jobs:
       DB_PASSWORD: biblioteca
     steps:
       - uses: actions/checkout@v4
+      - name: Install MySQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y default-mysql-client
+      - name: Load database schema
+        env:
+          MYSQL_PWD: root
+        run: mysql -h 127.0.0.1 -uroot < docs/biblioteca.sql
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
           cache: maven
-      - run: ./mvnw -B test
+      - name: Download Maven dependencies
+        run: ./mvnw -B -ntp dependency:go-offline
+      - name: Run tests
+        run: >
+          ./mvnw -B -ntp test
+          -Dspring.main.banner-mode=off
+          -Dlogging.level.root=WARN
+          -Dspring.jpa.show-sql=false
+          -Dstyle.color=always
 
   image:
     runs-on: ubuntu-latest
