@@ -26,6 +26,12 @@ public class AreaController {
 
     @PostMapping("/livros/cadastro-area")
     public String salvarArea(@ModelAttribute("area") Area area) {
+        if (area.getNome() == null || area.getNome().isBlank()
+                || area.getDescricao() == null || area.getDescricao().isBlank()) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.BAD_REQUEST,
+                    "Preencha nome e descrição.");
+        }
         areaDAO.inserir(area);
 
         return "redirect:/livros/cadastro-area";
