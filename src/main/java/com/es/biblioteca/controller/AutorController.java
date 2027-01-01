@@ -27,6 +27,13 @@ public class AutorController {
 
     @PostMapping("/livros/cadastro-autor")
     public String salvarAutor(@ModelAttribute("autor") Autor autor) {
+        if (autor.getNome() == null || autor.getNome().isBlank()
+                || autor.getSobrenome() == null || autor.getSobrenome().isBlank()
+                || autor.getTitulacao() == null || autor.getTitulacao().isBlank()) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.BAD_REQUEST,
+                    "Preencha nome, sobrenome e titulação.");
+        }
         autorDAO.inserir(autor);
 
         return "redirect:/livros/cadastro-autor";
